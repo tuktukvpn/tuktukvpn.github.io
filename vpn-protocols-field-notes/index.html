@@ -1,1 +1,80 @@
-init
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VPN protocol field notes: WireGuard, Hysteria2, VLESS + Reality</title>
+<meta name="description" content="Plain-language notes on three VPN and proxy protocols: transport, encryption, what each is designed for, and links to the primary sources.">
+<link rel="canonical" href="https://tuktukvpn.github.io/vpn-protocols-field-notes/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="VPN protocol field notes: WireGuard, Hysteria2 and VLESS with Reality">
+<meta property="og:description" content="Plain-language notes on three VPN and proxy protocols: transport, encryption, what each is designed for, and links to the primary sources.">
+<meta property="og:url" content="https://tuktukvpn.github.io/vpn-protocols-field-notes/">
+<meta name="author" content="IDEACLE Team">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"VPN protocol field notes: WireGuard, Hysteria2 and VLESS with Reality","name":"VPN protocol field notes: WireGuard, Hysteria2 and VLESS with Reality","description":"Plain-language notes on three VPN and proxy protocols: transport, encryption, what each is designed for, and links to the primary sources.","url":"https://tuktukvpn.github.io/vpn-protocols-field-notes/","inLanguage":"en","dateModified":"2026-12-13","author":{"@type":"Organization","name":"IDEACLE Team"},"publisher":{"@type":"Organization","name":"IDEACLE Co., Ltd.","address":{"@type":"PostalAddress","addressLocality":"Chiang Mai","addressCountry":"TH"}}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+<div class="wrap">
+<a class="brand" href="/">VPN &amp; Network Field Guide</a>
+<nav aria-label="Guides"><ul>
+<li><a href="/">Home</a></li>
+<li><a href="/public-ip-terminal/">Public IP from the terminal</a></li>
+<li><a href="/nat-cgnat-reference/">NAT &amp; CGNAT reference</a></li>
+<li><a href="/vpn-test-checklist/">VPN test checklist</a></li>
+<li><a href="/install-vpn-debian-apt/">Install via apt</a></li>
+<li><a href="/vpn-protocols-field-notes/" aria-current="page">Protocol field notes</a></li>
+</ul></nav>
+</div>
+</header>
+<main id="main" class="wrap">
+<article>
+<h1>VPN protocol field notes: WireGuard, Hysteria2 and VLESS with Reality</h1>
+<p class="meta">By IDEACLE Team · Updated 13 December 2026</p>
+<p class="lede">VPN apps increasingly offer several protocols. The names say little on their own. These notes describe what each one is designed to do, with links to the primary documentation. They are descriptions of design, not performance claims.</p>
+<h2>At a glance</h2>
+<table>
+<caption>Design summary</caption>
+<thead><tr><th scope="col">Protocol</th><th scope="col">Transport</th><th scope="col">Designed for</th><th scope="col">Primary source</th></tr></thead>
+<tbody>
+<tr><td>WireGuard</td><td>UDP</td><td>A small, fast, modern tunnel with a fixed set of cryptographic choices</td><td><a href="https://www.wireguard.com/protocol/">wireguard.com/protocol</a></td></tr>
+<tr><td>Hysteria2</td><td>QUIC over UDP</td><td>Throughput on lossy or long-distance paths</td><td><a href="https://v2.hysteria.network/">v2.hysteria.network</a></td></tr>
+<tr><td>VLESS + Reality</td><td>TCP (TLS 1.3)</td><td>Traffic that presents as an ordinary TLS connection to a real website</td><td><a href="https://github.com/XTLS/REALITY">github.com/XTLS/REALITY</a></td></tr>
+</tbody>
+</table>
+<h2>WireGuard</h2>
+<ul>
+<li>Built on the Noise protocol framework, with Curve25519 for key exchange and ChaCha20-Poly1305 for encryption. There are no cipher options to negotiate.</li>
+<li>Peers are identified by public keys. The configuration is short and easy to audit.</li>
+<li>Part of the Linux kernel since version 5.6, with implementations on all major platforms.</li>
+<li>Runs over UDP only. Networks that block or throttle UDP will affect it.</li>
+</ul>
+<h2>Hysteria2</h2>
+<ul>
+<li>Runs over QUIC, the UDP-based transport also used by HTTP/3, so it has TLS 1.3 encryption built in.</li>
+<li>Uses its own congestion control, designed to keep throughput up on paths with packet loss, instead of backing off as conventional TCP-style control does.</li>
+<li>Can be configured to answer like an HTTP/3 web server to clients that do not authenticate.</li>
+<li>Like WireGuard, it depends on UDP being allowed.</li>
+</ul>
+<h2>VLESS with Reality</h2>
+<ul>
+<li>VLESS is a lightweight proxy protocol from the Xray project (documentation at <a href="https://xtls.github.io/">xtls.github.io</a>). It carries traffic; it relies on an outer layer for encryption.</li>
+<li>Reality is that outer layer: a TLS 1.3 handshake that presents the certificate of a real, unrelated website, so the server does not need its own certificate or domain.</li>
+<li>Clients without the right key are passed through to the real website, which makes active probing less informative.</li>
+<li>Runs over TCP, usually port 443, which helps on networks where UDP is unreliable.</li>
+</ul>
+<h2>Choosing between them</h2>
+<p>There is no single best protocol. On a clean home connection, a lean UDP tunnel is often enough. On guest Wi-Fi that drops UDP, a TCP option on port 443 may connect where others hang. On long, lossy routes, loss-tolerant congestion control may help. Apps that switch automatically are trying each in turn for you. Whatever a protocol is designed to look like, no design guarantees a connection on every network, and filtering systems change.</p>
+<p>TUKTUKVPN offers all three and can pick one automatically; its <a href="https://tuktukvpn.com/learn?utm_source=github-pages&utm_medium=guide&utm_campaign=dofollow_dec26">learn hub</a> explains how it describes that choice and what it does not claim about networks that block VPNs.</p>
+</article>
+</main>
+<footer class="site">
+<div class="wrap">
+<p><strong>Disclosure:</strong> this guide is written and maintained by IDEACLE Team at IDEACLE Co., Ltd. (Chiang Mai, Thailand), the company that operates the TUKTUKVPN service. The commands and checks work with any VPN or network. No analytics, cookies or trackers are used on this site.</p>
+<p>Corrections are welcome by email: contact@ideacle.ai · Content © 2026 IDEACLE Co., Ltd.</p>
+</div>
+</footer>
+</body>
+</html>
