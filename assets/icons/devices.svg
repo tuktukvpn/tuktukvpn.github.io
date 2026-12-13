@@ -1,0 +1,14 @@
+<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="-4.2 6.3 202.5 202.5" width="200" height="200">
+<rect x="30" y="50" width="110" height="74" rx="7" fill="#141414" transform="translate(0 3.2)"/>
+<rect x="30" y="50" width="110" height="74" rx="7" fill="#2E2E2E"/>
+<rect x="37" y="57" width="96" height="60" rx="3" fill="#F7F0E6"/>
+<path d="M78 74 L78 100 Q78 104 82 102 L100 91 Q103 89 100 87 L82 76 Q78 74 78 78 Z" fill="#D82418"/>
+<rect x="16" y="122" width="138" height="13" rx="5" fill="#CDBBA5" transform="translate(0 3.2)"/>
+<rect x="16" y="122" width="138" height="13" rx="5" fill="#EFE3D3"/>
+<rect x="72" y="124" width="26" height="4" rx="2" fill="#DCCBB6"/>
+<rect x="130" y="76" width="48" height="86" rx="9" fill="#141414" transform="translate(0 3.2)"/>
+<rect x="130" y="76" width="48" height="86" rx="9" fill="#2E2E2E"/>
+<rect x="135" y="84" width="38" height="68" rx="4" fill="#EFE3D3"/>
+<circle cx="154" cy="116" r="11" fill="#D82418"/>
+<path d="M148.5 116.5 L152.5 120.5 L160 112.5" stroke="#EFE3D3" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>

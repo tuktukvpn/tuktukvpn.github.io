@@ -1,0 +1,16 @@
+<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="17.2 9.7 181.6 181.6" width="200" height="200">
+<defs><clipPath id="globe"><circle cx="100" cy="92" r="52"/></clipPath></defs>
+<path d="M123.26 28.10 A68 68 0 1 1 71.26 153.63 A4.0 4.0 0 0 1 74.64 146.38 A60 60 0 1 0 120.52 35.62 A4.0 4.0 0 0 1 123.26 28.10 Z" fill="#141414" transform="translate(0 3.2)"/>
+<path d="M123.26 28.10 A68 68 0 1 1 71.26 153.63 A4.0 4.0 0 0 1 74.64 146.38 A60 60 0 1 0 120.52 35.62 A4.0 4.0 0 0 1 123.26 28.10 Z" fill="#2E2E2E"/>
+<circle cx="100" cy="92" r="52" fill="#CDBBA5" transform="translate(0 3.2)"/>
+<circle cx="100" cy="92" r="52" fill="#EFE3D3"/>
+<path d="M100 38 V146" stroke="#D82418" stroke-width="4.2" stroke-linecap="round" clip-path="url(#globe)" fill="none"/>
+<path d="M100 40 C72 56 72 128 100 144 C128 128 128 56 100 40 Z" stroke="#D82418" stroke-width="4.2" stroke-linecap="round" clip-path="url(#globe)" fill="none"/>
+<path d="M46 92 H154" stroke="#D82418" stroke-width="4.2" stroke-linecap="round" clip-path="url(#globe)" fill="none"/>
+<path d="M54 66 C80 72 120 72 146 66" stroke="#D82418" stroke-width="4.2" stroke-linecap="round" clip-path="url(#globe)" fill="none"/>
+<path d="M54 118 C80 112 120 112 146 118" stroke="#D82418" stroke-width="4.2" stroke-linecap="round" clip-path="url(#globe)" fill="none"/>
+<rect x="96" y="150" width="8" height="14" rx="2" fill="#141414" transform="translate(0 3.2)"/>
+<rect x="96" y="150" width="8" height="14" rx="2" fill="#2E2E2E"/>
+<rect x="70" y="160" width="60" height="10" rx="5" fill="#141414" transform="translate(0 3.2)"/>
+<rect x="70" y="160" width="60" height="10" rx="5" fill="#2E2E2E"/>
+</svg>
