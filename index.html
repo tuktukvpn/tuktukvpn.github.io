@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VPN & Network Field Guide — practical references by IDEACLE Team</title>
+<meta name="description" content="Short, practical references for checking your IP address, understanding NAT and CGNAT, testing a VPN, installing one from apt, and reading VPN protocol names.">
+<link rel="canonical" href="https://tuktukvpn.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="VPN &amp; Network Field Guide">
+<meta property="og:description" content="Short, practical references for checking your IP address, understanding NAT and CGNAT, testing a VPN, installing one from apt, and reading VPN protocol names.">
+<meta property="og:url" content="https://tuktukvpn.github.io/">
+<meta name="author" content="IDEACLE Team">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","headline":"VPN & Network Field Guide","name":"VPN & Network Field Guide","description":"Short, practical references for checking your IP address, understanding NAT and CGNAT, testing a VPN, installing one from apt, and reading VPN protocol names.","url":"https://tuktukvpn.github.io/","inLanguage":"en","dateModified":"2026-12-13","author":{"@type":"Organization","name":"IDEACLE Team"},"publisher":{"@type":"Organization","name":"IDEACLE Co., Ltd.","address":{"@type":"PostalAddress","addressLocality":"Chiang Mai","addressCountry":"TH"}}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+<div class="wrap">
+<a class="brand" href="/">VPN &amp; Network Field Guide</a>
+<nav aria-label="Guides"><ul>
+<li><a href="/" aria-current="page">Home</a></li>
+<li><a href="/public-ip-terminal/">Public IP from the terminal</a></li>
+<li><a href="/nat-cgnat-reference/">NAT &amp; CGNAT reference</a></li>
+<li><a href="/vpn-test-checklist/">VPN test checklist</a></li>
+<li><a href="/install-vpn-debian-apt/">Install via apt</a></li>
+<li><a href="/vpn-protocols-field-notes/">Protocol field notes</a></li>
+</ul></nav>
+</div>
+</header>
+<main id="main" class="wrap">
+<article>
+<h1>VPN &amp; Network Field Guide</h1>
+<p class="meta">By IDEACLE Team · Updated 13 December 2026</p>
+<p class="lede">Short, practical references for people who want to check what their network is actually doing, instead of trusting a status light. Every page is written to be used at a terminal or with a checklist next to you.</p>
+<h2>The guides</h2>
+<ol class="cards">
+<li><a href="/public-ip-terminal/"><strong>Find your public and private IP from the terminal</strong></a><span>One-line commands for Linux, macOS and Windows, and how to read the result.</span></li>
+<li><a href="/nat-cgnat-reference/"><strong>NAT, CGNAT and private address ranges</strong></a><span>A reference table of RFC 1918, RFC 6598 and other special ranges, and how to tell if you are behind CGNAT.</span></li>
+<li><a href="/vpn-test-checklist/"><strong>The VPN test checklist</strong></a><span>A printable before-and-after check for IPv4, IPv6, DNS and the kill switch.</span></li>
+<li><a href="/install-vpn-debian-apt/"><strong>Installing a VPN on Debian or Ubuntu with apt</strong></a><span>What each install line does, how to inspect a signing key, and how to remove a repository cleanly.</span></li>
+<li><a href="/vpn-protocols-field-notes/"><strong>VPN protocol field notes</strong></a><span>WireGuard, Hysteria2 and VLESS with Reality in plain terms, with links to the primary sources.</span></li>
+</ol>
+<h2>How these guides are written</h2>
+<ul>
+<li>Commands are shown in full so you can read them before you run them.</li>
+<li>Claims point to a specification, an RFC or the documentation they come from. We do not publish speed tests or detection rates we have not measured.</li>
+<li>Examples use documentation address ranges (192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24 and 2001:db8::/32), not real customer addresses.</li>
+</ul>
+<h2>Who writes this</h2>
+<p>IDEACLE Team at IDEACLE Co., Ltd., a software company in Chiang Mai, Thailand. We operate the TUKTUKVPN service, so where a page needs a concrete example we use our own, and say so. If you want to see what our plans include, they are on the <a href="https://tuktukvpn.com/pricing?utm_source=github-pages&utm_medium=guide&utm_campaign=dofollow_dec26">TUKTUKVPN pricing page</a>: $10.49 a month, $59.49 a year or $73.99 for two years, charged in US dollars by card.</p>
+</article>
+</main>
+<footer class="site">
+<div class="wrap">
+<p><strong>Disclosure:</strong> this guide is written and maintained by IDEACLE Team at IDEACLE Co., Ltd. (Chiang Mai, Thailand), the company that operates the TUKTUKVPN service. The commands and checks work with any VPN or network. No analytics, cookies or trackers are used on this site.</p>
+<p>Corrections are welcome by email: contact@ideacle.ai · Content © 2026 IDEACLE Co., Ltd.</p>
+</div>
+</footer>
+</body>
+</html>
