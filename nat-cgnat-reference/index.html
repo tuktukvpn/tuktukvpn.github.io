@@ -1,1 +1,88 @@
-init
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NAT, CGNAT and private IP address ranges — reference table</title>
+<meta name="description" content="Reference table of private and special IPv4 and IPv6 ranges (RFC 1918, RFC 6598, RFC 3927, RFC 4193) and a step-by-step check for carrier-grade NAT.">
+<link rel="canonical" href="https://tuktukvpn.github.io/nat-cgnat-reference/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="NAT, CGNAT and private IP address ranges">
+<meta property="og:description" content="Reference table of private and special IPv4 and IPv6 ranges (RFC 1918, RFC 6598, RFC 3927, RFC 4193) and a step-by-step check for carrier-grade NAT.">
+<meta property="og:url" content="https://tuktukvpn.github.io/nat-cgnat-reference/">
+<meta name="author" content="IDEACLE Team">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"NAT, CGNAT and private IP address ranges","name":"NAT, CGNAT and private IP address ranges","description":"Reference table of private and special IPv4 and IPv6 ranges (RFC 1918, RFC 6598, RFC 3927, RFC 4193) and a step-by-step check for carrier-grade NAT.","url":"https://tuktukvpn.github.io/nat-cgnat-reference/","inLanguage":"en","dateModified":"2026-12-13","author":{"@type":"Organization","name":"IDEACLE Team"},"publisher":{"@type":"Organization","name":"IDEACLE Co., Ltd.","address":{"@type":"PostalAddress","addressLocality":"Chiang Mai","addressCountry":"TH"}}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+<div class="wrap">
+<a class="brand" href="/">VPN &amp; Network Field Guide</a>
+<nav aria-label="Guides"><ul>
+<li><a href="/">Home</a></li>
+<li><a href="/public-ip-terminal/">Public IP from the terminal</a></li>
+<li><a href="/nat-cgnat-reference/" aria-current="page">NAT &amp; CGNAT reference</a></li>
+<li><a href="/vpn-test-checklist/">VPN test checklist</a></li>
+<li><a href="/install-vpn-debian-apt/">Install via apt</a></li>
+<li><a href="/vpn-protocols-field-notes/">Protocol field notes</a></li>
+</ul></nav>
+</div>
+</header>
+<main id="main" class="wrap">
+<article>
+<h1>NAT, CGNAT and private IP address ranges</h1>
+<p class="meta">By IDEACLE Team · Updated 13 December 2026</p>
+<p class="lede">Most devices never hold a public address. They use a private one, and a router translates. This page lists the ranges you will meet and shows how to tell whether your provider adds a second layer of translation.</p>
+<h2>Special IPv4 ranges</h2>
+<table>
+<caption>IPv4 ranges that are not routed on the public internet</caption>
+<thead><tr><th scope="col">Range</th><th scope="col">Defined in</th><th scope="col">Used for</th></tr></thead>
+<tbody>
+<tr><td><code>10.0.0.0/8</code></td><td>RFC 1918</td><td>Private networks, common in companies and some routers.</td></tr>
+<tr><td><code>172.16.0.0/12</code></td><td>RFC 1918</td><td>Private networks (172.16.0.0 to 172.31.255.255), common with Docker.</td></tr>
+<tr><td><code>192.168.0.0/16</code></td><td>RFC 1918</td><td>Private networks, the usual home router range.</td></tr>
+<tr><td><code>100.64.0.0/10</code></td><td>RFC 6598</td><td>Shared address space for carrier-grade NAT (100.64.0.0 to 100.127.255.255).</td></tr>
+<tr><td><code>169.254.0.0/16</code></td><td>RFC 3927</td><td>Link-local. A device gives itself one when it gets no address from DHCP.</td></tr>
+<tr><td><code>127.0.0.0/8</code></td><td>RFC 1122</td><td>Loopback, your own machine.</td></tr>
+<tr><td><code>192.0.2.0/24</code>, <code>198.51.100.0/24</code>, <code>203.0.113.0/24</code></td><td>RFC 5737</td><td>Documentation examples only.</td></tr>
+</tbody>
+</table>
+<h2>Special IPv6 ranges</h2>
+<table>
+<caption>IPv6 ranges you will see on a local machine</caption>
+<thead><tr><th scope="col">Range</th><th scope="col">Defined in</th><th scope="col">Used for</th></tr></thead>
+<tbody>
+<tr><td><code>fe80::/10</code></td><td>RFC 4291</td><td>Link-local; every IPv6 interface has one. Not reachable from the internet.</td></tr>
+<tr><td><code>fc00::/7</code> (in practice <code>fd00::/8</code>)</td><td>RFC 4193</td><td>Unique local addresses, the IPv6 counterpart of private ranges.</td></tr>
+<tr><td><code>::1</code></td><td>RFC 4291</td><td>Loopback.</td></tr>
+<tr><td><code>2001:db8::/32</code></td><td>RFC 3849</td><td>Documentation examples only.</td></tr>
+<tr><td>Most other <code>2000::/3</code> addresses</td><td>RFC 4291</td><td>Global unicast: public, routable addresses.</td></tr>
+</tbody>
+</table>
+<h2>NAT in one paragraph</h2>
+<p>Network address translation lets many devices share one public IPv4 address. The router rewrites the source address of outgoing packets to its public address and remembers each connection, so replies find their way back. Inbound connections that nobody asked for have nowhere to go, which is why port forwarding exists.</p>
+<h2>Are you behind carrier-grade NAT?</h2>
+<ol>
+<li>Open your router's admin page and note its WAN (internet) address.</li>
+<li>Find your public address with <code>curl -4 https://ifconfig.me</code> (see the <a href="/public-ip-terminal/">terminal guide</a>).</li>
+<li>Compare. If the WAN address is in <code>100.64.0.0/10</code>, or is any private range, or simply differs from the curl result, your provider is translating again: carrier-grade NAT.</li>
+<li>Optional: <code>traceroute -n 1.1.1.1</code> (or <code>tracert -d 1.1.1.1</code> on Windows). Hops in <code>100.64.0.0/10</code> after your router point the same way.</li>
+</ol>
+<h2>Why CGNAT matters</h2>
+<ul>
+<li>Port forwarding on your router will not make a home server reachable, because the provider's NAT is in front of it.</li>
+<li>Your public address is shared with other customers, so a block or rate limit on that address can affect you because of someone else.</li>
+<li>Peer-to-peer apps and some games fall back to relays.</li>
+</ul>
+<p>IPv6, where available, avoids most of this because each device can have a global address. For how tunnels and VPNs fit around NAT, the <a href="https://tuktukvpn.com/learn?utm_source=github-pages&utm_medium=guide&utm_campaign=dofollow_dec26">TUKTUKVPN learn hub</a> has a short basics cluster and a glossary.</p>
+</article>
+</main>
+<footer class="site">
+<div class="wrap">
+<p><strong>Disclosure:</strong> this guide is written and maintained by IDEACLE Team at IDEACLE Co., Ltd. (Chiang Mai, Thailand), the company that operates the TUKTUKVPN service. The commands and checks work with any VPN or network. No analytics, cookies or trackers are used on this site.</p>
+<p>Corrections are welcome by email: contact@ideacle.ai · Content © 2026 IDEACLE Co., Ltd.</p>
+</div>
+</footer>
+</body>
+</html>
