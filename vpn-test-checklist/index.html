@@ -1,1 +1,84 @@
-init
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VPN test checklist — before and after you connect</title>
+<meta name="description" content="A printable before-and-after checklist to test any VPN: public IPv4 and IPv6 address, DNS resolver, WebRTC and kill switch behaviour.">
+<link rel="canonical" href="https://tuktukvpn.github.io/vpn-test-checklist/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The VPN test checklist">
+<meta property="og:description" content="A printable before-and-after checklist to test any VPN: public IPv4 and IPv6 address, DNS resolver, WebRTC and kill switch behaviour.">
+<meta property="og:url" content="https://tuktukvpn.github.io/vpn-test-checklist/">
+<meta name="author" content="IDEACLE Team">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"The VPN test checklist","name":"The VPN test checklist","description":"A printable before-and-after checklist to test any VPN: public IPv4 and IPv6 address, DNS resolver, WebRTC and kill switch behaviour.","url":"https://tuktukvpn.github.io/vpn-test-checklist/","inLanguage":"en","dateModified":"2026-12-13","author":{"@type":"Organization","name":"IDEACLE Team"},"publisher":{"@type":"Organization","name":"IDEACLE Co., Ltd.","address":{"@type":"PostalAddress","addressLocality":"Chiang Mai","addressCountry":"TH"}}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+<div class="wrap">
+<a class="brand" href="/">VPN &amp; Network Field Guide</a>
+<nav aria-label="Guides"><ul>
+<li><a href="/">Home</a></li>
+<li><a href="/public-ip-terminal/">Public IP from the terminal</a></li>
+<li><a href="/nat-cgnat-reference/">NAT &amp; CGNAT reference</a></li>
+<li><a href="/vpn-test-checklist/" aria-current="page">VPN test checklist</a></li>
+<li><a href="/install-vpn-debian-apt/">Install via apt</a></li>
+<li><a href="/vpn-protocols-field-notes/">Protocol field notes</a></li>
+</ul></nav>
+</div>
+</header>
+<main id="main" class="wrap">
+<article>
+<h1>The VPN test checklist</h1>
+<p class="meta">By IDEACLE Team · Updated 13 December 2026</p>
+<p class="lede">An app saying "connected" tells you the app's view. These checks tell you the network's view. Do them once when you start using a VPN, and again after a big app or system update. Print this page or keep it open in another window.</p>
+<h2>Before you connect</h2>
+<table>
+<caption>Baseline: write these down with the VPN off</caption>
+<thead><tr><th scope="col">Check</th><th scope="col">How</th><th scope="col">Your result</th></tr></thead>
+<tbody>
+<tr><td>Public IPv4</td><td><code>curl -4 https://ifconfig.me</code></td><td class="blank"></td></tr>
+<tr><td>Public IPv6</td><td><code>curl -6 https://ifconfig.me</code> (may fail if you have no IPv6)</td><td class="blank"></td></tr>
+<tr><td>DNS resolver</td><td>Linux: <code>resolvectl status</code> · macOS: <code>scutil --dns</code> · Windows: <code>Get-DnsClientServerAddress</code></td><td class="blank"></td></tr>
+<tr><td>Network name</td><td>The Wi-Fi or mobile network you are testing on</td><td class="blank"></td></tr>
+</tbody>
+</table>
+<h2>After you connect</h2>
+<table>
+<caption>What you should see with the VPN on</caption>
+<thead><tr><th scope="col">Check</th><th scope="col">Pass</th><th scope="col">Fail means</th></tr></thead>
+<tbody>
+<tr><td>Public IPv4</td><td>A different address, in the country you chose</td><td>That traffic is not in the tunnel. Check split tunnelling and per-app rules.</td></tr>
+<tr><td>Public IPv6</td><td>Fails, or shows an address from the VPN, not your provider</td><td>IPv6 is leaving outside the tunnel.</td></tr>
+<tr><td>DNS resolver</td><td>A resolver set by the VPN, not your provider's</td><td>Name lookups may be visible to your provider.</td></tr>
+<tr><td>Browser check</td><td>The address on an IP check page matches the curl result</td><td>The browser may use another address family or a proxy setting.</td></tr>
+<tr><td>WebRTC (browser)</td><td>No public address from your provider appears on a WebRTC test page</td><td>The browser exposes your real address to sites that use WebRTC.</td></tr>
+</tbody>
+</table>
+<p>For the browser check, the <a href="https://tuktukvpn.com/what-is-my-ip?utm_source=github-pages&utm_medium=guide&utm_campaign=dofollow_dec26">IP check page</a> shows the address a site sees; refresh it after connecting.</p>
+<h2>Kill switch test</h2>
+<ol>
+<li>Turn on the kill switch in the VPN app and connect.</li>
+<li>Start a continuous check: <code>while true; do curl -4 -s --max-time 3 https://ifconfig.me; echo; sleep 2; done</code> (Linux or macOS).</li>
+<li>Interrupt the VPN: switch Wi-Fi off and on, or move between Wi-Fi and mobile data.</li>
+<li><strong>Pass:</strong> requests time out or show only the VPN address while it reconnects. <strong>Fail:</strong> your own provider's address appears, even once.</li>
+</ol>
+<h2>What these tests do not prove</h2>
+<ul>
+<li>They do not test how fast or stable a connection is on a given network.</li>
+<li>They do not hide you on sites where you sign in; accounts and cookies identify you regardless of address.</li>
+<li>They do not tell you what the VPN operator logs. Read its privacy policy and the law it operates under.</li>
+</ul>
+<p>For background on DNS leaks, IPv6 and kill switches, see the privacy cluster of the <a href="https://tuktukvpn.com/learn?utm_source=github-pages&utm_medium=guide&utm_campaign=dofollow_dec26">TUKTUKVPN learn hub</a>.</p>
+</article>
+</main>
+<footer class="site">
+<div class="wrap">
+<p><strong>Disclosure:</strong> this guide is written and maintained by IDEACLE Team at IDEACLE Co., Ltd. (Chiang Mai, Thailand), the company that operates the TUKTUKVPN service. The commands and checks work with any VPN or network. No analytics, cookies or trackers are used on this site.</p>
+<p>Corrections are welcome by email: contact@ideacle.ai · Content © 2026 IDEACLE Co., Ltd.</p>
+</div>
+</footer>
+</body>
+</html>
