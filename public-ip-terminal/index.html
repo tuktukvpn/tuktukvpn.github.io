@@ -1,1 +1,80 @@
-init
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find your public and private IP address from the terminal</title>
+<meta name="description" content="Commands to find your public IPv4 and IPv6 address and your private address on Linux, macOS and Windows, with notes on reading the output.">
+<link rel="canonical" href="https://tuktukvpn.github.io/public-ip-terminal/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Find your public and private IP address from the terminal">
+<meta property="og:description" content="Commands to find your public IPv4 and IPv6 address and your private address on Linux, macOS and Windows, with notes on reading the output.">
+<meta property="og:url" content="https://tuktukvpn.github.io/public-ip-terminal/">
+<meta name="author" content="IDEACLE Team">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Find your public and private IP address from the terminal","name":"Find your public and private IP address from the terminal","description":"Commands to find your public IPv4 and IPv6 address and your private address on Linux, macOS and Windows, with notes on reading the output.","url":"https://tuktukvpn.github.io/public-ip-terminal/","inLanguage":"en","dateModified":"2026-12-13","author":{"@type":"Organization","name":"IDEACLE Team"},"publisher":{"@type":"Organization","name":"IDEACLE Co., Ltd.","address":{"@type":"PostalAddress","addressLocality":"Chiang Mai","addressCountry":"TH"}}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+<div class="wrap">
+<a class="brand" href="/">VPN &amp; Network Field Guide</a>
+<nav aria-label="Guides"><ul>
+<li><a href="/">Home</a></li>
+<li><a href="/public-ip-terminal/" aria-current="page">Public IP from the terminal</a></li>
+<li><a href="/nat-cgnat-reference/">NAT &amp; CGNAT reference</a></li>
+<li><a href="/vpn-test-checklist/">VPN test checklist</a></li>
+<li><a href="/install-vpn-debian-apt/">Install via apt</a></li>
+<li><a href="/vpn-protocols-field-notes/">Protocol field notes</a></li>
+</ul></nav>
+</div>
+</header>
+<main id="main" class="wrap">
+<article>
+<h1>Find your public and private IP address from the terminal</h1>
+<p class="meta">By IDEACLE Team · Updated 13 December 2026</p>
+<p class="lede">Your public address is what the internet sees. Your private address is what your local network sees. They come from different places, so you find them with different commands.</p>
+<h2>Public address: ask something outside</h2>
+<p>Your computer cannot know its public address by itself when it sits behind a router. You have to ask a server on the internet which address your request arrived from.</p>
+<table>
+<caption>Commands for your public address</caption>
+<thead><tr><th scope="col">System</th><th scope="col">IPv4</th><th scope="col">IPv6</th></tr></thead>
+<tbody>
+<tr><td>Linux, macOS</td><td><code>curl -4 https://ifconfig.me</code></td><td><code>curl -6 https://ifconfig.me</code></td></tr>
+<tr><td>Windows PowerShell</td><td><code>curl.exe -4 https://ifconfig.me</code></td><td><code>curl.exe -6 https://ifconfig.me</code></td></tr>
+<tr><td>Any system with dig</td><td><code>dig +short myip.opendns.com @resolver1.opendns.com</code></td><td><code>dig -6 +short AAAA myip.opendns.com @resolver1.ipv6-sandbox.opendns.com</code></td></tr>
+</tbody>
+</table>
+<p>On Windows, type <code>curl.exe</code> rather than <code>curl</code>: in Windows PowerShell 5.1, <code>curl</code> is an alias for a different command.</p>
+<h3>Reading the result</h3>
+<ul>
+<li><strong>An IPv6 command that fails</strong> usually means your network has no IPv6 route. That is common and not an error.</li>
+<li><strong>Different answers on different days</strong> are normal on mobile data and on many home connections. Providers reassign addresses.</li>
+<li><strong>A browser showing a different address from curl</strong> usually means one used IPv6 and the other IPv4. Compare the same family.</li>
+</ul>
+<p>If you prefer a browser, the <a href="https://tuktukvpn.com/what-is-my-ip?utm_source=github-pages&utm_medium=guide&utm_campaign=dofollow_dec26">TUKTUKVPN IP check page</a> shows the address and approximate location a website sees for your connection. A terminal result and a browser result for the same address family should match.</p>
+<h2>Private address: ask your own machine</h2>
+<table>
+<caption>Commands for your private (local) address</caption>
+<thead><tr><th scope="col">System</th><th scope="col">Command</th><th scope="col">Notes</th></tr></thead>
+<tbody>
+<tr><td>Linux</td><td><code>ip -brief address</code></td><td>One line per interface. Ignore <code>lo</code> (127.0.0.1).</td></tr>
+<tr><td>Linux, default route</td><td><code>ip route get 1.1.1.1</code></td><td>Shows which interface and source address would be used to reach the internet.</td></tr>
+<tr><td>macOS</td><td><code>ipconfig getifaddr en0</code></td><td><code>en0</code> is usually Wi-Fi; try <code>en1</code> if empty.</td></tr>
+<tr><td>Windows</td><td><code>Get-NetIPAddress -AddressFamily IPv4</code></td><td>Or the older <code>ipconfig</code>.</td></tr>
+</tbody>
+</table>
+<h2>When the two addresses tell you something</h2>
+<p>If your router's WAN address (shown in its admin page) is not the same as the public address from curl, something between you and the internet is translating again. The usual reason is carrier-grade NAT. The <a href="/nat-cgnat-reference/">NAT and CGNAT reference</a> explains how to confirm it.</p>
+<h2>What the public address reveals</h2>
+<p>A website can usually tell the network that owns the address, the country and a rough region. It cannot tell your name; the mapping from address to customer is held by the internet provider. Location is estimated from databases, not GPS, so it is often a city or more away from where you are.</p>
+</article>
+</main>
+<footer class="site">
+<div class="wrap">
+<p><strong>Disclosure:</strong> this guide is written and maintained by IDEACLE Team at IDEACLE Co., Ltd. (Chiang Mai, Thailand), the company that operates the TUKTUKVPN service. The commands and checks work with any VPN or network. No analytics, cookies or trackers are used on this site.</p>
+<p>Corrections are welcome by email: contact@ideacle.ai · Content © 2026 IDEACLE Co., Ltd.</p>
+</div>
+</footer>
+</body>
+</html>
