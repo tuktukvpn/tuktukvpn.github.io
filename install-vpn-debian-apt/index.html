@@ -1,1 +1,104 @@
-init
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installing a VPN on Debian or Ubuntu with apt — line-by-line reference</title>
+<meta name="description" content="Line-by-line reference for adding a VPN apt repository on Debian or Ubuntu: keyring, signed-by, deb822 format, verification and clean removal.">
+<link rel="canonical" href="https://tuktukvpn.github.io/install-vpn-debian-apt/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Installing a VPN on Debian or Ubuntu with apt">
+<meta property="og:description" content="Line-by-line reference for adding a VPN apt repository on Debian or Ubuntu: keyring, signed-by, deb822 format, verification and clean removal.">
+<meta property="og:url" content="https://tuktukvpn.github.io/install-vpn-debian-apt/">
+<meta name="author" content="IDEACLE Team">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Installing a VPN on Debian or Ubuntu with apt","name":"Installing a VPN on Debian or Ubuntu with apt","description":"Line-by-line reference for adding a VPN apt repository on Debian or Ubuntu: keyring, signed-by, deb822 format, verification and clean removal.","url":"https://tuktukvpn.github.io/install-vpn-debian-apt/","inLanguage":"en","dateModified":"2026-12-13","author":{"@type":"Organization","name":"IDEACLE Team"},"publisher":{"@type":"Organization","name":"IDEACLE Co., Ltd.","address":{"@type":"PostalAddress","addressLocality":"Chiang Mai","addressCountry":"TH"}}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+<div class="wrap">
+<a class="brand" href="/">VPN &amp; Network Field Guide</a>
+<nav aria-label="Guides"><ul>
+<li><a href="/">Home</a></li>
+<li><a href="/public-ip-terminal/">Public IP from the terminal</a></li>
+<li><a href="/nat-cgnat-reference/">NAT &amp; CGNAT reference</a></li>
+<li><a href="/vpn-test-checklist/">VPN test checklist</a></li>
+<li><a href="/install-vpn-debian-apt/" aria-current="page">Install via apt</a></li>
+<li><a href="/vpn-protocols-field-notes/">Protocol field notes</a></li>
+</ul></nav>
+</div>
+</header>
+<main id="main" class="wrap">
+<article>
+<h1>Installing a VPN on Debian or Ubuntu with apt</h1>
+<p class="meta">By IDEACLE Team · Updated 13 December 2026</p>
+<p class="lede">A reference card for adding any third-party apt repository safely, using a VPN package as the worked example. It covers both the one-line format and the newer deb822 format.</p>
+<h2>Check before you start</h2>
+<ul>
+<li>Architecture: <code>dpkg --print-architecture</code> (the example repository serves <code>amd64</code> and <code>arm64</code>).</li>
+<li>Release: <code>. /etc/os-release; echo "$ID $VERSION_CODENAME"</code></li>
+<li>Tools: <code>sudo apt install curl gnupg</code></li>
+</ul>
+<h2>Worked example (one-line format)</h2>
+<p>These are the TUKTUKVPN repository commands as published on its <a href="https://tuktukvpn.com/download?utm_source=github-pages&utm_medium=guide&utm_campaign=dofollow_dec26">download page</a>. If that page and this guide ever differ, the download page wins.</p>
+<pre><code>curl -fsSL https://repo.tuktukvpn.com/pubkey.gpg | sudo gpg --yes --dearmor --output /usr/share/keyrings/tuktukvpn-archive-keyring.gpg
+sudo chmod 0644 /usr/share/keyrings/tuktukvpn-archive-keyring.gpg
+echo "deb [signed-by=/usr/share/keyrings/tuktukvpn-archive-keyring.gpg] https://repo.tuktukvpn.com/ stable main" | sudo tee /etc/apt/sources.list.d/tuktukvpn.list
+sudo apt update &amp;&amp; sudo apt install tuktukvpn</code></pre>
+<table>
+<caption>What each part does</caption>
+<thead><tr><th scope="col">Part</th><th scope="col">Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>curl -fsSL</code></td><td>Fetch quietly, follow redirects, and fail on HTTP errors instead of saving an error page.</td></tr>
+<tr><td><code>gpg --dearmor</code></td><td>Convert the ASCII-armoured key into the binary keyring format apt reads.</td></tr>
+<tr><td><code>/usr/share/keyrings/</code></td><td>Storage for repository keys. A key here is not trusted until a source points to it.</td></tr>
+<tr><td><code>chmod 0644</code></td><td>apt reads keyrings without root, so the file must be world-readable.</td></tr>
+<tr><td><code>signed-by=</code></td><td>Pins the repository to that one key. The key cannot sign packages for other repositories.</td></tr>
+<tr><td><code>stable main</code></td><td>The suite and component published by the repository.</td></tr>
+</tbody>
+</table>
+<h2>Same repository in deb822 format</h2>
+<p>Newer Debian and Ubuntu releases prefer <code>.sources</code> files. This file is equivalent to the one-line entry above; use one or the other, not both.</p>
+<pre><code># /etc/apt/sources.list.d/tuktukvpn.sources
+Types: deb
+URIs: https://repo.tuktukvpn.com/
+Suites: stable
+Components: main
+Signed-By: /usr/share/keyrings/tuktukvpn-archive-keyring.gpg</code></pre>
+<h2>Inspect a key without importing it</h2>
+<pre><code>curl -fsSL https://repo.tuktukvpn.com/pubkey.gpg | gpg --show-keys</code></pre>
+<p>Compare the fingerprint with the one the vendor publishes, through a second channel if you can. This works for any repository key.</p>
+<h2>After installing</h2>
+<ul>
+<li>The example package installs, enables and starts a systemd service: <code>systemctl status tuktukvpn-tunnel</code>.</li>
+<li>Updates come with <code>sudo apt update &amp;&amp; sudo apt upgrade</code>.</li>
+<li>Run the <a href="/vpn-test-checklist/">VPN test checklist</a> once you are connected.</li>
+</ul>
+<h2>Clean removal</h2>
+<pre><code>sudo apt remove tuktukvpn
+sudo rm /etc/apt/sources.list.d/tuktukvpn.list   # or tuktukvpn.sources
+sudo rm /usr/share/keyrings/tuktukvpn-archive-keyring.gpg
+sudo apt update</code></pre>
+<h2>Common errors</h2>
+<table>
+<caption>Error messages and usual causes</caption>
+<thead><tr><th scope="col">Message</th><th scope="col">Usual cause</th></tr></thead>
+<tbody>
+<tr><td><code>NO_PUBKEY</code> / signatures couldn't be verified</td><td>The <code>signed-by</code> path does not match the keyring file, or the file is not readable.</td></tr>
+<tr><td><code>Unable to locate package</code></td><td><code>apt update</code> failed or was skipped.</td></tr>
+<tr><td><code>Conflicting values set for option Signed-By</code></td><td>The same repository is listed twice with different keys (often a <code>.list</code> and a <code>.sources</code> file).</td></tr>
+<tr><td><code>apt-key is deprecated</code></td><td>An old guide. Use a keyring file and <code>signed-by</code> instead.</td></tr>
+</tbody>
+</table>
+<p>The package needs an active plan to connect; plans are listed on the <a href="https://tuktukvpn.com/pricing?utm_source=github-pages&utm_medium=guide&utm_campaign=dofollow_dec26">pricing page</a> in US dollars, charged by card.</p>
+</article>
+</main>
+<footer class="site">
+<div class="wrap">
+<p><strong>Disclosure:</strong> this guide is written and maintained by IDEACLE Team at IDEACLE Co., Ltd. (Chiang Mai, Thailand), the company that operates the TUKTUKVPN service. The commands and checks work with any VPN or network. No analytics, cookies or trackers are used on this site.</p>
+<p>Corrections are welcome by email: contact@ideacle.ai · Content © 2026 IDEACLE Co., Ltd.</p>
+</div>
+</footer>
+</body>
+</html>
