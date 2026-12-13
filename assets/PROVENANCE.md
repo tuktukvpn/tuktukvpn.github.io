@@ -10,14 +10,8 @@ The art was generated for TukTukVPN with OpenAI image_gen. The prompts and linea
 
 | File | Source (under `/assets/paper-theatre/`) |
 |---|---|
-| `truck-front45-1280.webp`, `truck-front45-720.webp` | `truck-front45.webp` |
-| `truck-travel-900.webp` | `truck-travel.webp` |
-| `paper-globe-560.webp` | `paper-globe.webp` |
-| `paper-devices-960.webp` | `paper-devices.webp` |
-| `use-gaming-560.webp`, `use-streaming-560.webp`, `use-privacy-560.webp`, `use-access-560.webp` | `use-cases/{gaming,streaming,privacy,access}.webp` |
-| `prop-plane-240.webp` | `hero-props/travel.webp` |
-| `prop-shield-240.webp` | `hero-props/work.webp` |
-| `og-tuktukvpn.jpg` | Composed here (1200×630) from `truck-front45.webp` and wordmark text set in Bricolage Grotesque |
+| `truck-front45-720.webp` | `truck-front45.webp` |
+| `og-tuktukvpn.jpg` | Composed here (1200×630) from `truck-front45.webp`, with wordmark and caption text set in Bricolage Grotesque |
 | `icon-32.png`, `/apple-touch-icon.png`, `/favicon.ico` | `https://tuktukvpn.com/icon.png` and `/favicon.ico` |
 
 ## Icons (`assets/icons/`)
@@ -26,8 +20,4 @@ These are copied unchanged from `flat/{network,route,shield,devices,wifi}.svg` a
 
 ## Fonts (`assets/fonts/`)
 
-The fonts are SIL Open Font License 1.1, and the license texts sit next to the files.
-- **Bricolage Grotesque** is pinned to `wdth=100` and subset to Latin.
-- **Anuphan** is subset to Thai and Latin.
-
-Both are converted to WOFF2 with fontTools, from `fonts/BricolageGrotesque-VF.ttf` and `fonts/Anuphan-VF.ttf`. The upstream source is google/fonts at commit `bd8f81dd`.
+**Bricolage Grotesque** is licensed under the SIL Open Font License 1.1, with the license text next to the file. It is pinned to `wdth=100`, subset to Latin, and converted to WOFF2 with fontTools from `fonts/BricolageGrotesque-VF.ttf`. The upstream source is google/fonts at commit `bd8f81dd`.
