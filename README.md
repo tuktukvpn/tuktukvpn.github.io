@@ -3,7 +3,11 @@
 Static site by **IDEACLE Team, IDEACLE Co., Ltd.** (Chiang Mai, Thailand), the company that operates TUKTUKVPN.
 Repository: `tuktukvpn/tuktukvpn.github.io` → https://tuktukvpn.github.io/
 
-Plain HTML + one CSS file (`assets/style.css`). No JavaScript, no analytics, no cookies, no third-party requests (the font is self-hosted; see `assets/PROVENANCE.md`).
+Plain HTML, one CSS file (`assets/style.css`) and one script (`assets/measure.js`). The font is self-hosted; see `assets/PROVENANCE.md`.
+
+## Measurement
+
+`assets/measure.js` asks whether Google Analytics 4 may measure the visit. Before a yes, after a no, and when the browser sends Do Not Track or Global Privacy Control, the pages make no third-party request and set no cookie. After a yes, GA4 receives the page address (only `utm_*` values of the query are kept), the referring site's origin and scroll depth; advertising signals stay denied. "Measurement settings" at the foot of every page changes the answer. The `Content-Security-Policy` meta tag in every page limits what can be loaded. `404.html` has no measurement.
 
 This is an informational site. It does not sell anything: there are no prices, plans or checkout here, in line with GitHub Pages' rule against sites that are primarily for commercial transactions. Product details live on tuktukvpn.com.
 

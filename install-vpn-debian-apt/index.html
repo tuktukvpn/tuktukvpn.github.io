@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; connect-src https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Installing a VPN on Debian or Ubuntu with apt — line-by-line reference</title>
 <meta name="description" content="Line-by-line reference for adding a VPN apt repository on Debian or Ubuntu: keyring, signed-by, deb822 format, verification and clean removal.">
@@ -19,6 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/measure.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Installing a VPN on Debian or Ubuntu with apt","name":"Installing a VPN on Debian or Ubuntu with apt","description":"Line-by-line reference for adding a VPN apt repository on Debian or Ubuntu: keyring, signed-by, deb822 format, verification and clean removal.","url":"https://tuktukvpn.github.io/install-vpn-debian-apt/","inLanguage":"en","dateModified":"2026-12-13","author":{"@type":"Organization","name":"IDEACLE Team"},"publisher":{"@type":"Organization","name":"IDEACLE Co., Ltd.","address":{"@type":"PostalAddress","addressLocality":"Chiang Mai","addressCountry":"TH"}}}</script>
 </head>
 <body class="read">
@@ -118,7 +120,8 @@ sudo apt update</code></pre>
 </ul></nav>
 </div>
 <div class="disclosure">
-<p><strong>Disclosure:</strong> this guide is written and maintained by IDEACLE Team at IDEACLE Co., Ltd. (Chiang Mai, Thailand), the company that operates the TUKTUKVPN service. The commands and checks work with any VPN or network. No analytics, cookies or trackers are used on this site.</p>
+<p><strong>Disclosure:</strong> this guide is written and maintained by IDEACLE Team at IDEACLE Co., Ltd. (Chiang Mai, Thailand), the company that operates the TUKTUKVPN service. The commands and checks work with any VPN or network.</p>
+<p id="measurement"><strong>Measurement:</strong> only if you accept, this site uses Google Analytics 4 to count visits. It then receives the page address with its campaign names, the site you came from, how far you scrolled, visitor and session identifiers, browser and device information and your IP address, and keeps cookies (<code>_ga</code>) here for up to 180 days. If you decline, or your browser sends Do Not Track or Global Privacy Control, nothing is loaded from Google. Advertising signals are always off. Your answer is kept in this browser.</p>
 <p>Corrections are welcome by email: official@tuktukvpn.com · Content © 2026 IDEACLE Co., Ltd.</p>
 </div>
 </div>
