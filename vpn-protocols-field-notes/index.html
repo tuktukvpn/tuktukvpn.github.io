@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; connect-src https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VPN protocol field notes: WireGuard, Hysteria2, VLESS + Reality</title>
-<meta name="description" content="Plain-language notes on three VPN and proxy protocols: transport, encryption, what each is designed for, and links to the primary sources.">
+<title>WireGuard vs OpenVPN: Field Notes on VPN Protocols</title>
+<meta name="description" content="WireGuard vs OpenVPN in plain terms, plus Hysteria2 and VLESS+Reality: transport, encryption and what each VPN protocol is designed for.">
 <link rel="canonical" href="https://tuktukvpn.github.io/vpn-protocols-field-notes/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="VPN protocol field notes: WireGuard, Hysteria2 and VLESS with Reality">
-<meta property="og:description" content="Plain-language notes on three VPN and proxy protocols: transport, encryption, what each is designed for, and links to the primary sources.">
+<meta property="og:title" content="WireGuard vs OpenVPN and other VPN protocols: field notes">
+<meta property="og:description" content="WireGuard vs OpenVPN in plain terms, plus Hysteria2 and VLESS+Reality: transport, encryption and what each VPN protocol is designed for.">
 <meta property="og:url" content="https://tuktukvpn.github.io/vpn-protocols-field-notes/">
 <meta name="author" content="IDEACLE Team">
 <meta name="theme-color" content="#ffffff">
@@ -21,7 +21,8 @@
 <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
 <script src="/assets/measure.js" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"VPN protocol field notes: WireGuard, Hysteria2 and VLESS with Reality","name":"VPN protocol field notes: WireGuard, Hysteria2 and VLESS with Reality","description":"Plain-language notes on three VPN and proxy protocols: transport, encryption, what each is designed for, and links to the primary sources.","url":"https://tuktukvpn.github.io/vpn-protocols-field-notes/","inLanguage":"en","dateModified":"2026-12-13","author":{"@type":"Organization","name":"IDEACLE Team"},"publisher":{"@type":"Organization","name":"IDEACLE Co., Ltd.","address":{"@type":"PostalAddress","addressLocality":"Chiang Mai","addressCountry":"TH"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"WireGuard vs OpenVPN and other VPN protocols: field notes","name":"WireGuard vs OpenVPN and other VPN protocols: field notes","description":"WireGuard vs OpenVPN in plain terms, plus Hysteria2 and VLESS+Reality: transport, encryption and what each VPN protocol is designed for.","url":"https://tuktukvpn.github.io/vpn-protocols-field-notes/","inLanguage":"en","dateModified":"2026-12-13","author":{"@type":"Organization","name":"WireGuard vs OpenVPN and other VPN protocols: field notes"},"publisher":{"@type":"Organization","name":"WireGuard vs OpenVPN and other VPN protocols: field notes","address":{"@type":"PostalAddress","addressLocality":"Chiang Mai","addressCountry":"TH"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between WireGuard and OpenVPN?", "acceptedAnswer": {"@type": "Answer", "text": "WireGuard is a compact protocol that runs over UDP only, uses a fixed set of cryptographic choices and follows a phone between Wi-Fi and mobile data without reconnecting. OpenVPN is older and larger, and can run over UDP or TCP, including TCP 443."}}, {"@type": "Question", "name": "What are the disadvantages of WireGuard?", "acceptedAnswer": {"@type": "Answer", "text": "It runs over UDP only, so networks that block or throttle UDP affect it, and it does not try to disguise itself, so systems that recognise its packet pattern can block it."}}, {"@type": "Question", "name": "Why use OpenVPN instead of WireGuard?", "acceptedAnswer": {"@type": "Answer", "text": "Mainly when a network restricts UDP: OpenVPN can run over TCP 443, the port normally left open for HTTPS. It is also older and broadly supported."}}, {"@type": "Question", "name": "Which VPN protocol is best?", "acceptedAnswer": {"@type": "Answer", "text": "There is no single best protocol. On a clean home connection a lean UDP tunnel is often enough; on guest Wi-Fi that drops UDP a TCP option on port 443 may connect; on long, lossy routes loss-tolerant congestion control such as Hysteria2's may help."}}, {"@type": "Question", "name": "Is WireGuard still safe?", "acceptedAnswer": {"@type": "Answer", "text": "WireGuard uses modern cryptography (Curve25519, ChaCha20-Poly1305) with no cipher options to negotiate, and has been part of the Linux kernel since version 5.6."}}]}</script>
 </head>
 <body class="read">
 <a class="skip" href="#main">Skip to content</a>
@@ -34,10 +35,10 @@
 <main id="main" class="read-main">
 <article>
 <img class="article-icon" src="/assets/icons/wifi.svg" alt="" width="64" height="64">
-<h1>VPN protocol field notes: WireGuard, Hysteria2 and VLESS with Reality</h1>
+<h1>WireGuard vs OpenVPN and other VPN protocols: field notes</h1>
 <p class="meta">By IDEACLE Team · Updated 13 December 2026</p>
-<p class="lede">VPN apps increasingly offer several protocols. The names say little on their own. These notes describe what each one is designed to do, with links to the primary documentation. They are descriptions of design, not performance claims.</p>
-<h2>At a glance</h2>
+<p class="lede">WireGuard vs OpenVPN comes down to design: WireGuard is a compact, UDP-only tunnel with a fixed cipher suite and seamless roaming between networks, while OpenVPN is older, larger and can run over UDP or TCP, including TCP 443. These field notes compare both, then cover Hysteria2 and VLESS+Reality, two newer protocols that TUKTUKVPN also offers.</p>
+<h2>How do WireGuard, Hysteria2 and VLESS+Reality compare at a glance?</h2>
 <table>
 <caption>Design summary</caption>
 <thead><tr><th scope="col">Protocol</th><th scope="col">Transport</th><th scope="col">Designed for</th><th scope="col">Primary source</th></tr></thead>
@@ -47,30 +48,57 @@
 <tr><td>VLESS + Reality</td><td>TCP (TLS 1.3)</td><td>Traffic that presents as an ordinary TLS connection to a real website</td><td><a href="https://github.com/XTLS/REALITY">github.com/XTLS/REALITY</a></td></tr>
 </tbody>
 </table>
-<h2>WireGuard</h2>
+<figure><img src="/assets/img/seo/protocols-at-a-glance.png" alt="WireGuard, Hysteria2 and VLESS+Reality at a glance: transport and what each is designed for" width="1200" height="675" loading="lazy" decoding="async"><figcaption>The three protocols at a glance.</figcaption></figure>
+<h2>What is WireGuard, and what are its disadvantages?</h2>
 <ul>
 <li>Built on the Noise protocol framework, with Curve25519 for key exchange and ChaCha20-Poly1305 for encryption. There are no cipher options to negotiate.</li>
 <li>Peers are identified by public keys. The configuration is short and easy to audit.</li>
 <li>Part of the Linux kernel since version 5.6, with implementations on all major platforms.</li>
 <li>Runs over UDP only. Networks that block or throttle UDP will affect it.</li>
 </ul>
-<h2>Hysteria2</h2>
+<h2>WireGuard vs OpenVPN: what is the difference?</h2>
+<table>
+<caption>WireGuard and OpenVPN by design</caption>
+<thead><tr><th scope="col">Aspect</th><th scope="col">WireGuard</th><th scope="col">OpenVPN</th></tr></thead>
+<tbody>
+<tr><td>Code size</td><td>Compact</td><td>Larger</td></tr>
+<tr><td>Network switching</td><td>Seamless roaming</td><td>Must reconnect</td></tr>
+<tr><td>Transport</td><td>UDP only</td><td>UDP or TCP, including TCP 443</td></tr>
+<tr><td>Maturity</td><td>Newer but stable</td><td>Older, broadly supported</td></tr>
+</tbody>
+</table>
+<figure><img src="/assets/img/seo/wireguard-vs-openvpn.png" alt="WireGuard vs OpenVPN comparison: code size, roaming, transport, maturity" width="1200" height="675" loading="lazy" decoding="async"><figcaption>WireGuard vs OpenVPN by design.</figcaption></figure>
+<figure><img src="/assets/img/seo/udp-vs-tcp-443.png" alt="UDP-only tunnel versus TCP 443 path on networks that restrict UDP" width="1200" height="675" loading="lazy" decoding="async"><figcaption>Why a TCP 443 option matters on some networks.</figcaption></figure>
+<h2>What is Hysteria2 designed for?</h2>
 <ul>
 <li>Runs over QUIC, the UDP-based transport also used by HTTP/3, so it has TLS 1.3 encryption built in.</li>
 <li>Uses its own congestion control, designed to keep throughput up on paths with packet loss, instead of backing off as conventional TCP-style control does.</li>
 <li>Can be configured to answer like an HTTP/3 web server to clients that do not authenticate.</li>
 <li>Like WireGuard, it depends on UDP being allowed.</li>
 </ul>
-<h2>VLESS with Reality</h2>
+<h2>What is VLESS with Reality?</h2>
 <ul>
 <li>VLESS is a lightweight proxy protocol from the Xray project (documentation at <a href="https://xtls.github.io/">xtls.github.io</a>). It carries traffic; it relies on an outer layer for encryption.</li>
 <li>Reality is that outer layer: a TLS 1.3 handshake that presents the certificate of a real, unrelated website, so the server does not need its own certificate or domain.</li>
 <li>Clients without the right key are passed through to the real website, which makes active probing less informative.</li>
 <li>Runs over TCP, usually port 443, which helps on networks where UDP is unreliable.</li>
 </ul>
-<h2>Choosing between them</h2>
+<h2>Which VPN protocol should I use?</h2>
 <p>There is no single best protocol. On a clean home connection, a lean UDP tunnel is often enough. On guest Wi-Fi that drops UDP, a TCP option on port 443 may connect where others hang. On long, lossy routes, loss-tolerant congestion control may help. Apps that switch automatically are trying each in turn for you. Whatever a protocol is designed to look like, no design guarantees a connection on every network, and filtering systems change.</p>
-<p>TUKTUKVPN offers all three and can pick one automatically; its <a href="https://tuktukvpn.com/learn?utm_source=github-pages&utm_medium=guide&utm_campaign=dofollow_dec26">learn hub</a> explains how it describes that choice and what it does not claim about networks that block VPNs.</p>
+<p>TUKTUKVPN offers all three and can pick one automatically; its <a href="https://tuktukvpn.com/learn?utm_source=github-pages&utm_medium=article&utm_campaign=seo_refresh_dec26">learn hub</a> explains how it describes that choice and what it does not claim about networks that block VPNs.</p>
+<h2>WireGuard vs OpenVPN FAQ</h2>
+<dl class="faq">
+<dt><strong>What is the difference between WireGuard and OpenVPN?</strong></dt>
+<dd>WireGuard is a compact protocol that runs over UDP only, uses a fixed set of cryptographic choices and follows a phone between Wi-Fi and mobile data without reconnecting. OpenVPN is older and larger, and can run over UDP or TCP, including TCP 443.</dd>
+<dt><strong>What are the disadvantages of WireGuard?</strong></dt>
+<dd>It runs over UDP only, so networks that block or throttle UDP affect it, and it does not try to disguise itself, so systems that recognise its packet pattern can block it.</dd>
+<dt><strong>Why use OpenVPN instead of WireGuard?</strong></dt>
+<dd>Mainly when a network restricts UDP: OpenVPN can run over TCP 443, the port normally left open for HTTPS. It is also older and broadly supported.</dd>
+<dt><strong>Which VPN protocol is best?</strong></dt>
+<dd>There is no single best protocol. On a clean home connection a lean UDP tunnel is often enough; on guest Wi-Fi that drops UDP a TCP option on port 443 may connect; on long, lossy routes loss-tolerant congestion control such as Hysteria2's may help.</dd>
+<dt><strong>Is WireGuard still safe?</strong></dt>
+<dd>WireGuard uses modern cryptography (Curve25519, ChaCha20-Poly1305) with no cipher options to negotiate, and has been part of the Linux kernel since version 5.6.</dd>
+</dl>
 </article>
 <aside class="endnote" aria-labelledby="endnote-title">
 <div class="card">
