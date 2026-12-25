@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; connect-src https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Installing a VPN on Debian or Ubuntu with apt — line-by-line reference</title>
-<meta name="description" content="Line-by-line reference for adding a VPN apt repository on Debian or Ubuntu: keyring, signed-by, deb822 format, verification and clean removal.">
+<title>Linux VPN on Ubuntu: apt Install Reference for Debian</title>
+<meta name="description" content="Linux VPN on Ubuntu or Debian with apt: each command explained, the deb822 format, how to inspect a key, common apt errors and clean removal.">
 <link rel="canonical" href="https://tuktukvpn.github.io/install-vpn-debian-apt/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Installing a VPN on Debian or Ubuntu with apt">
-<meta property="og:description" content="Line-by-line reference for adding a VPN apt repository on Debian or Ubuntu: keyring, signed-by, deb822 format, verification and clean removal.">
+<meta property="og:title" content="Linux VPN on Ubuntu or Debian with apt: line-by-line reference">
+<meta property="og:description" content="Linux VPN on Ubuntu or Debian with apt: each command explained, the deb822 format, how to inspect a key, common apt errors and clean removal.">
 <meta property="og:url" content="https://tuktukvpn.github.io/install-vpn-debian-apt/">
 <meta name="author" content="IDEACLE Team">
 <meta name="theme-color" content="#ffffff">
@@ -21,7 +21,8 @@
 <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
 <script src="/assets/measure.js" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Installing a VPN on Debian or Ubuntu with apt","name":"Installing a VPN on Debian or Ubuntu with apt","description":"Line-by-line reference for adding a VPN apt repository on Debian or Ubuntu: keyring, signed-by, deb822 format, verification and clean removal.","url":"https://tuktukvpn.github.io/install-vpn-debian-apt/","inLanguage":"en","dateModified":"2026-12-13","author":{"@type":"Organization","name":"IDEACLE Team"},"publisher":{"@type":"Organization","name":"IDEACLE Co., Ltd.","address":{"@type":"PostalAddress","addressLocality":"Chiang Mai","addressCountry":"TH"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Linux VPN on Ubuntu or Debian with apt: line-by-line reference","name":"Linux VPN on Ubuntu or Debian with apt: line-by-line reference","description":"Linux VPN on Ubuntu or Debian with apt: each command explained, the deb822 format, how to inspect a key, common apt errors and clean removal.","url":"https://tuktukvpn.github.io/install-vpn-debian-apt/","inLanguage":"en","dateModified":"2026-12-13","author":{"@type":"Organization","name":"Linux VPN on Ubuntu or Debian with apt: line-by-line reference"},"publisher":{"@type":"Organization","name":"Linux VPN on Ubuntu or Debian with apt: line-by-line reference","address":{"@type":"PostalAddress","addressLocality":"Chiang Mai","addressCountry":"TH"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I install a VPN on Ubuntu with apt?", "acceptedAnswer": {"@type": "Answer", "text": "Add the repository key as a keyring in /usr/share/keyrings, make it world-readable, add a source line with signed-by pointing to that keyring, then run sudo apt update && sudo apt install."}}, {"@type": "Question", "name": "What does signed-by do?", "acceptedAnswer": {"@type": "Answer", "text": "It pins the repository to one key. The key cannot sign packages for other repositories."}}, {"@type": "Question", "name": "Why does apt say NO_PUBKEY?", "acceptedAnswer": {"@type": "Answer", "text": "The signed-by path does not match the keyring file, or the file is not readable."}}, {"@type": "Question", "name": "What does \"Conflicting values set for option Signed-By\" mean?", "acceptedAnswer": {"@type": "Answer", "text": "The same repository is listed twice with different keys, often a .list and a .sources file. Keep one."}}, {"@type": "Question", "name": "Should I use apt-key?", "acceptedAnswer": {"@type": "Answer", "text": "No. apt-key is deprecated. Use a keyring file and signed-by instead."}}]}</script>
 </head>
 <body class="read">
 <a class="skip" href="#main">Skip to content</a>
@@ -34,17 +35,17 @@
 <main id="main" class="read-main">
 <article>
 <img class="article-icon" src="/assets/icons/devices.svg" alt="" width="64" height="64">
-<h1>Installing a VPN on Debian or Ubuntu with apt</h1>
+<h1>Linux VPN on Ubuntu or Debian with apt: line-by-line reference</h1>
 <p class="meta">By IDEACLE Team · Updated 13 December 2026</p>
-<p class="lede">A reference card for adding any third-party apt repository safely, using a VPN package as the worked example. It covers both the one-line format and the newer deb822 format.</p>
-<h2>Check before you start</h2>
+<p class="lede">Linux VPN on Ubuntu or Debian with apt: add the repository key as a keyring, add the repository with signed-by so the key is trusted for that repository only, then run sudo apt update &amp;&amp; sudo apt install. This reference card explains each part of the commands, the newer deb822 format, common errors and clean removal.</p>
+<h2>What should I check before installing a VPN on Linux?</h2>
 <ul>
 <li>Architecture: <code>dpkg --print-architecture</code> (the example repository serves <code>amd64</code> and <code>arm64</code>).</li>
 <li>Release: <code>. /etc/os-release; echo "$ID $VERSION_CODENAME"</code></li>
 <li>Tools: <code>sudo apt install curl gnupg</code></li>
 </ul>
-<h2>Worked example (one-line format)</h2>
-<p>These are the TUKTUKVPN repository commands as published on its <a href="https://tuktukvpn.com/download?utm_source=github-pages&utm_medium=guide&utm_campaign=dofollow_dec26">download page</a>. If that page and this guide ever differ, the download page wins.</p>
+<h2>How do I install a VPN on Ubuntu or Debian with apt?</h2>
+<p>These are the TUKTUKVPN repository commands as published on its <a href="https://tuktukvpn.com/download?utm_source=github-pages&utm_medium=article&utm_campaign=seo_refresh_dec26">download page</a>. If that page and this guide ever differ, the download page wins.</p>
 <pre><code>curl -fsSL https://repo.tuktukvpn.com/pubkey.gpg | sudo gpg --yes --dearmor --output /usr/share/keyrings/tuktukvpn-archive-keyring.gpg
 sudo chmod 0644 /usr/share/keyrings/tuktukvpn-archive-keyring.gpg
 echo "deb [signed-by=/usr/share/keyrings/tuktukvpn-archive-keyring.gpg] https://repo.tuktukvpn.com/ stable main" | sudo tee /etc/apt/sources.list.d/tuktukvpn.list
@@ -61,7 +62,8 @@ sudo apt update &amp;&amp; sudo apt install tuktukvpn</code></pre>
 <tr><td><code>stable main</code></td><td>The suite and component published by the repository.</td></tr>
 </tbody>
 </table>
-<h2>Same repository in deb822 format</h2>
+<figure><img src="/assets/img/seo/apt-trust-chain.png" alt="apt trust chain: repository key to keyring file, signed-by in source line, package signature check" width="1200" height="675" loading="lazy" decoding="async"><figcaption>How signed-by links a repository to one key.</figcaption></figure>
+<h2>What is the deb822 format?</h2>
 <p>Newer Debian and Ubuntu releases prefer <code>.sources</code> files. This file is equivalent to the one-line entry above; use one or the other, not both.</p>
 <pre><code># /etc/apt/sources.list.d/tuktukvpn.sources
 Types: deb
@@ -69,21 +71,22 @@ URIs: https://repo.tuktukvpn.com/
 Suites: stable
 Components: main
 Signed-By: /usr/share/keyrings/tuktukvpn-archive-keyring.gpg</code></pre>
-<h2>Inspect a key without importing it</h2>
+<figure><img src="/assets/img/seo/apt-oneline-vs-deb822.png" alt="One-line .list entry and deb822 .sources file side by side" width="1200" height="675" loading="lazy" decoding="async"><figcaption>The same repository in both formats: use one, not both.</figcaption></figure>
+<h2>How do I inspect a repository key without importing it?</h2>
 <pre><code>curl -fsSL https://repo.tuktukvpn.com/pubkey.gpg | gpg --show-keys</code></pre>
 <p>Compare the fingerprint with the one the vendor publishes, through a second channel if you can. This works for any repository key.</p>
-<h2>After installing</h2>
+<h2>How do I check the VPN after installing?</h2>
 <ul>
 <li>The example package installs, enables and starts a systemd service: <code>systemctl status tuktukvpn-tunnel</code>.</li>
 <li>Updates come with <code>sudo apt update &amp;&amp; sudo apt upgrade</code>.</li>
 <li>Run the <a href="/vpn-test-checklist/">VPN test checklist</a> once you are connected.</li>
 </ul>
-<h2>Clean removal</h2>
+<h2>How do I remove the VPN and its repository?</h2>
 <pre><code>sudo apt remove tuktukvpn
 sudo rm /etc/apt/sources.list.d/tuktukvpn.list   # or tuktukvpn.sources
 sudo rm /usr/share/keyrings/tuktukvpn-archive-keyring.gpg
 sudo apt update</code></pre>
-<h2>Common errors</h2>
+<h2>What do common apt errors mean?</h2>
 <table>
 <caption>Error messages and usual causes</caption>
 <thead><tr><th scope="col">Message</th><th scope="col">Usual cause</th></tr></thead>
@@ -94,7 +97,21 @@ sudo apt update</code></pre>
 <tr><td><code>apt-key is deprecated</code></td><td>An old guide. Use a keyring file and <code>signed-by</code> instead.</td></tr>
 </tbody>
 </table>
-<p>The package needs an active plan to connect; plans are listed on the <a href="https://tuktukvpn.com/pricing?utm_source=github-pages&utm_medium=guide&utm_campaign=dofollow_dec26">pricing page</a> in US dollars, charged by card.</p>
+<figure><img src="/assets/img/seo/apt-common-errors.png" alt="Common apt errors: NO_PUBKEY, Unable to locate package, conflicting Signed-By, apt-key deprecated" width="1200" height="675" loading="lazy" decoding="async"><figcaption>Quick reference for common apt errors.</figcaption></figure>
+<p>The package needs an active plan to connect; plans are listed on the <a href="https://tuktukvpn.com/pricing?utm_source=github-pages&utm_medium=article&utm_campaign=seo_refresh_dec26">pricing page</a> in US dollars, charged by card.</p>
+<h2>Linux VPN apt FAQ</h2>
+<dl class="faq">
+<dt><strong>How do I install a VPN on Ubuntu with apt?</strong></dt>
+<dd>Add the repository key as a keyring in /usr/share/keyrings, make it world-readable, add a source line with signed-by pointing to that keyring, then run sudo apt update &amp;&amp; sudo apt install.</dd>
+<dt><strong>What does signed-by do?</strong></dt>
+<dd>It pins the repository to one key. The key cannot sign packages for other repositories.</dd>
+<dt><strong>Why does apt say NO_PUBKEY?</strong></dt>
+<dd>The signed-by path does not match the keyring file, or the file is not readable.</dd>
+<dt><strong>What does "Conflicting values set for option Signed-By" mean?</strong></dt>
+<dd>The same repository is listed twice with different keys, often a .list and a .sources file. Keep one.</dd>
+<dt><strong>Should I use apt-key?</strong></dt>
+<dd>No. apt-key is deprecated. Use a keyring file and signed-by instead.</dd>
+</dl>
 </article>
 <aside class="endnote" aria-labelledby="endnote-title">
 <div class="card">
