@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; connect-src https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VPN test checklist — before and after you connect</title>
-<meta name="description" content="A printable before-and-after checklist to test any VPN: public IPv4 and IPv6 address, DNS resolver, WebRTC and kill switch behaviour.">
+<title>DNS Leak Test: VPN Checklist Before and After Connecting</title>
+<meta name="description" content="DNS leak test checklist for any VPN: record your IP, DNS resolver and IPv6 address before connecting, repeat after, and test the kill switch and WebRTC.">
 <link rel="canonical" href="https://tuktukvpn.github.io/vpn-test-checklist/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="The VPN test checklist">
-<meta property="og:description" content="A printable before-and-after checklist to test any VPN: public IPv4 and IPv6 address, DNS resolver, WebRTC and kill switch behaviour.">
+<meta property="og:title" content="DNS leak test and VPN test checklist">
+<meta property="og:description" content="DNS leak test checklist for any VPN: record your IP, DNS resolver and IPv6 address before connecting, repeat after, and test the kill switch and WebRTC.">
 <meta property="og:url" content="https://tuktukvpn.github.io/vpn-test-checklist/">
 <meta name="author" content="IDEACLE Team">
 <meta name="theme-color" content="#ffffff">
@@ -21,7 +21,8 @@
 <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
 <script src="/assets/measure.js" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"The VPN test checklist","name":"The VPN test checklist","description":"A printable before-and-after checklist to test any VPN: public IPv4 and IPv6 address, DNS resolver, WebRTC and kill switch behaviour.","url":"https://tuktukvpn.github.io/vpn-test-checklist/","inLanguage":"en","dateModified":"2026-12-13","author":{"@type":"Organization","name":"IDEACLE Team"},"publisher":{"@type":"Organization","name":"IDEACLE Co., Ltd.","address":{"@type":"PostalAddress","addressLocality":"Chiang Mai","addressCountry":"TH"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"DNS leak test and VPN test checklist","name":"DNS leak test and VPN test checklist","description":"DNS leak test checklist for any VPN: record your IP, DNS resolver and IPv6 address before connecting, repeat after, and test the kill switch and WebRTC.","url":"https://tuktukvpn.github.io/vpn-test-checklist/","inLanguage":"en","dateModified":"2026-12-13","author":{"@type":"Organization","name":"DNS leak test and VPN test checklist"},"publisher":{"@type":"Organization","name":"DNS leak test and VPN test checklist","address":{"@type":"PostalAddress","addressLocality":"Chiang Mai","addressCountry":"TH"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I test my VPN for DNS leaks?", "acceptedAnswer": {"@type": "Answer", "text": "Write down the DNS resolver with the VPN off (Linux resolvectl status, macOS scutil --dns, Windows Get-DnsClientServerAddress). Connect the VPN and check again. A resolver that still belongs to your provider means DNS is leaking."}}, {"@type": "Question", "name": "How do I test a VPN?", "acceptedAnswer": {"@type": "Answer", "text": "Compare results before and after connecting: public IPv4 should change to the country you chose, IPv6 should fail or show the VPN's address, DNS should use the VPN's resolver, a WebRTC test should not show your provider's address, and the kill switch should stop traffic if the tunnel drops."}}, {"@type": "Question", "name": "How do I test a VPN kill switch?", "acceptedAnswer": {"@type": "Answer", "text": "Turn on the kill switch, connect, start a continuous check such as while true; do curl -4 -s --max-time 3 https://ifconfig.me; echo; sleep 2; done, then switch Wi-Fi off and on. It passes if requests time out or show only the VPN address while it reconnects."}}, {"@type": "Question", "name": "What does it mean if my IPv6 address still shows my provider?", "acceptedAnswer": {"@type": "Answer", "text": "IPv6 traffic is leaving outside the tunnel. Treat it as a leak even if the IPv4 address changed."}}, {"@type": "Question", "name": "Does passing a VPN leak test make me anonymous?", "acceptedAnswer": {"@type": "Answer", "text": "No. These tests only check where traffic goes. Sites where you sign in can still identify you through accounts and cookies, and the tests say nothing about what the VPN operator logs."}}]}</script>
 </head>
 <body class="read">
 <a class="skip" href="#main">Skip to content</a>
@@ -34,10 +35,10 @@
 <main id="main" class="read-main">
 <article>
 <img class="article-icon" src="/assets/icons/shield.svg" alt="" width="64" height="64">
-<h1>The VPN test checklist</h1>
+<h1>DNS leak test and VPN test checklist</h1>
 <p class="meta">By IDEACLE Team · Updated 13 December 2026</p>
-<p class="lede">An app saying "connected" tells you the app's view. These checks tell you the network's view. Do them once when you start using a VPN, and again after a big app or system update. Print this page or keep it open in another window.</p>
-<h2>Before you connect</h2>
+<p class="lede">A DNS leak test shows whether your device's domain-name lookups go through the VPN tunnel or still reach your internet provider. To test a VPN, write down your public IP, DNS resolver and IPv6 address with the VPN off, connect, and repeat each check: a provider address or resolver that still appears means traffic is leaking outside the tunnel.</p>
+<h2>How do I record a baseline before a DNS leak test?</h2>
 <table>
 <caption>Baseline: write these down with the VPN off</caption>
 <thead><tr><th scope="col">Check</th><th scope="col">How</th><th scope="col">Your result</th></tr></thead>
@@ -48,7 +49,8 @@
 <tr><td>Network name</td><td>The Wi-Fi or mobile network you are testing on</td><td class="blank"></td></tr>
 </tbody>
 </table>
-<h2>After you connect</h2>
+<figure><img src="/assets/img/seo/dns-leak-before-after.png" alt="DNS leak test before and after: resolver belongs to provider with VPN off, to VPN with VPN on" width="1200" height="675" loading="lazy" decoding="async"><figcaption>A DNS leak test compares who runs your resolver before and after connecting.</figcaption></figure>
+<h2>How do I run a DNS leak test with the VPN on?</h2>
 <table>
 <caption>What you should see with the VPN on</caption>
 <thead><tr><th scope="col">Check</th><th scope="col">Pass</th><th scope="col">Fail means</th></tr></thead>
@@ -60,21 +62,37 @@
 <tr><td>WebRTC (browser)</td><td>No public address from your provider appears on a WebRTC test page</td><td>The browser exposes your real address to sites that use WebRTC.</td></tr>
 </tbody>
 </table>
-<p>For the browser check, the <a href="https://tuktukvpn.com/what-is-my-ip?utm_source=github-pages&utm_medium=guide&utm_campaign=dofollow_dec26">IP check page</a> shows the address a site sees; refresh it after connecting.</p>
-<h2>Kill switch test</h2>
+<p>For the browser check, the <a href="https://tuktukvpn.com/what-is-my-ip?utm_source=github-pages&utm_medium=article&utm_campaign=seo_refresh_dec26">IP check page</a> shows the address a site sees; refresh it after connecting.</p>
+<h2>How do I test a VPN kill switch?</h2>
+<figure><img src="/assets/img/seo/vpn-checklist-pass-fail.png" alt="VPN test checklist table with pass and fail columns for IPv4, IPv6, DNS, WebRTC" width="1200" height="675" loading="lazy" decoding="async"><figcaption>The checklist with pass and fail meanings.</figcaption></figure>
+
 <ol>
 <li>Turn on the kill switch in the VPN app and connect.</li>
 <li>Start a continuous check: <code>while true; do curl -4 -s --max-time 3 https://ifconfig.me; echo; sleep 2; done</code> (Linux or macOS).</li>
 <li>Interrupt the VPN: switch Wi-Fi off and on, or move between Wi-Fi and mobile data.</li>
 <li><strong>Pass:</strong> requests time out or show only the VPN address while it reconnects. <strong>Fail:</strong> your own provider's address appears, even once.</li>
 </ol>
-<h2>What these tests do not prove</h2>
+<figure><img src="/assets/img/seo/kill-switch-test-flow.png" alt="Kill switch test flow: connect, run continuous check, interrupt network, pass or fail" width="1200" height="675" loading="lazy" decoding="async"><figcaption>Kill switch test in four steps.</figcaption></figure>
+<h2>What does a VPN leak test not prove?</h2>
 <ul>
 <li>They do not test how fast or stable a connection is on a given network.</li>
 <li>They do not hide you on sites where you sign in; accounts and cookies identify you regardless of address.</li>
 <li>They do not tell you what the VPN operator logs. Read its privacy policy and the law it operates under.</li>
 </ul>
-<p>For background on DNS leaks, IPv6 and kill switches, see the privacy cluster of the <a href="https://tuktukvpn.com/learn?utm_source=github-pages&utm_medium=guide&utm_campaign=dofollow_dec26">TUKTUKVPN learn hub</a>.</p>
+<p>For background on DNS leaks, IPv6 and kill switches, see the privacy cluster of the <a href="https://tuktukvpn.com/learn?utm_source=github-pages&utm_medium=article&utm_campaign=seo_refresh_dec26">TUKTUKVPN learn hub</a>.</p>
+<h2>DNS leak test FAQ</h2>
+<dl class="faq">
+<dt><strong>How do I test my VPN for DNS leaks?</strong></dt>
+<dd>Write down the DNS resolver with the VPN off (Linux <code>resolvectl status</code>, macOS <code>scutil --dns</code>, Windows <code>Get-DnsClientServerAddress</code>). Connect the VPN and check again. A resolver that still belongs to your provider means DNS is leaking.</dd>
+<dt><strong>How do I test a VPN?</strong></dt>
+<dd>Compare results before and after connecting: public IPv4 should change to the country you chose, IPv6 should fail or show the VPN's address, DNS should use the VPN's resolver, a WebRTC test should not show your provider's address, and the kill switch should stop traffic if the tunnel drops.</dd>
+<dt><strong>How do I test a VPN kill switch?</strong></dt>
+<dd>Turn on the kill switch, connect, start a continuous check such as <code>while true; do curl -4 -s --max-time 3 https://ifconfig.me; echo; sleep 2; done</code>, then switch Wi-Fi off and on. It passes if requests time out or show only the VPN address while it reconnects.</dd>
+<dt><strong>What does it mean if my IPv6 address still shows my provider?</strong></dt>
+<dd>IPv6 traffic is leaving outside the tunnel. Treat it as a leak even if the IPv4 address changed.</dd>
+<dt><strong>Does passing a VPN leak test make me anonymous?</strong></dt>
+<dd>No. These tests only check where traffic goes. Sites where you sign in can still identify you through accounts and cookies, and the tests say nothing about what the VPN operator logs.</dd>
+</dl>
 </article>
 <aside class="endnote" aria-labelledby="endnote-title">
 <div class="card">
