@@ -69,3 +69,54 @@
 <tr><td>Linux, default route</td><td><code>ip route get 1.1.1.1</code></td><td>Shows which interface and source address would be used to reach the internet.</td></tr>
 <tr><td>macOS</td><td><code>ipconfig getifaddr en0</code></td><td><code>en0</code> is usually Wi-Fi; try <code>en1</code> if empty.</td></tr>
 <tr><td>Windows</td><td><code>Get-NetIPAddress -AddressFamily IPv4</code></td><td>Or the older <code>ipconfig</code>.</td></tr>
+</tbody>
+</table>
+<h2>What if my router's WAN address differs from my public IP?</h2>
+<p>If your router's WAN address (shown in its admin page) is not the same as the public address from curl, something between you and the internet is translating again. The usual reason is carrier-grade NAT. The <a href="/nat-cgnat-reference/">NAT and CGNAT reference</a> explains how to confirm it.</p>
+<figure><img src="/assets/img/seo/public-ip-ipv4-vs-ipv6.png" alt="Example curl output showing an IPv4 and an IPv6 public address" width="1200" height="675" loading="lazy" decoding="async"><figcaption>IPv4 and IPv6 results are different addresses; compare like with like.</figcaption></figure>
+<h2>What does a public IP address reveal?</h2>
+<p>A website can usually tell the network that owns the address, the country and a rough region. It cannot tell your name; the mapping from address to customer is held by the internet provider. Location is estimated from databases, not GPS, so it is often a city or more away from where you are.</p>
+<h2>Public IP address FAQ</h2>
+<dl class="faq">
+<dt><strong>What is a public IP address?</strong></dt>
+<dd>The address your internet provider assigns to your connection, which the rest of the internet sees. A VPN replaces it with the VPN server's address.</dd>
+<dt><strong>How do I see my public IP address?</strong></dt>
+<dd>Run <code>curl -4 https://ifconfig.me</code> (Linux, macOS) or <code>curl.exe -4 https://ifconfig.me</code> (Windows PowerShell), or use the dig command above.</dd>
+<dt><strong>Is 192.168.1.1 a public IP address?</strong></dt>
+<dd>No. It is in the private range 192.168.0.0/16 and is only used inside local networks.</dd>
+<dt><strong>Why does curl show a different address from my browser?</strong></dt>
+<dd>Usually one used IPv6 and the other IPv4. Compare the same address family.</dd>
+</dl>
+</article>
+<aside class="endnote" aria-labelledby="endnote-title">
+<div class="card">
+<div>
+<h2 id="endnote-title">Written by the team behind TUKTUKVPN</h2>
+<p>TUKTUKVPN has apps for iOS, iPadOS, macOS, Android, Windows and Linux, and Smart Connect picks the server and protocol for you automatically, based on your network.</p>
+<div class="actions"><a class="btn btn-primary" href="https://tuktukvpn.com/?utm_source=github&amp;utm_medium=article&amp;utm_campaign=seo_refresh_dec26">Visit tuktukvpn.com <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+</div>
+<img src="/assets/img/truck-front45-720.webp" alt="" width="720" height="480" loading="lazy" decoding="async">
+</div>
+</aside>
+</main>
+<footer class="site-foot">
+<div class="inner">
+<div class="foot-grid">
+<div><a class="wordmark" href="/">TUKTUK<span>VPN</span></a><p class="tagline">One VPN for gaming, streaming and privacy.</p></div>
+<nav aria-label="Guides"><h2>Guides</h2><ul><li><a href="/">All guides</a></li><li><a href="/public-ip-terminal/">Public IP from the terminal</a></li><li><a href="/nat-cgnat-reference/">NAT &amp; CGNAT reference</a></li><li><a href="/vpn-test-checklist/">VPN test checklist</a></li><li><a href="/install-vpn-debian-apt/">Install via apt</a></li><li><a href="/vpn-protocols-field-notes/">Protocol field notes</a></li></ul></nav>
+<nav aria-label="TUKTUKVPN"><h2>TUKTUKVPN</h2><ul>
+<li><a href="https://tuktukvpn.com/?utm_source=github-pages&amp;utm_medium=guide&amp;utm_campaign=dofollow_dec26">tuktukvpn.com</a></li>
+<li><a href="https://tuktukvpn.com/download?utm_source=github-pages&amp;utm_medium=guide&amp;utm_campaign=dofollow_dec26">Download</a></li>
+<li><a href="https://tuktukvpn.com/what-is-my-ip?utm_source=github-pages&amp;utm_medium=guide&amp;utm_campaign=dofollow_dec26">What is my IP</a></li>
+<li><a href="https://tuktukvpn.com/privacy?utm_source=github-pages&amp;utm_medium=guide&amp;utm_campaign=dofollow_dec26">Privacy policy</a></li>
+</ul></nav>
+</div>
+<div class="disclosure">
+<p><strong>Disclosure:</strong> this guide is written and maintained by IDEACLE Team at IDEACLE Co., Ltd. (Chiang Mai, Thailand), the company that operates the TUKTUKVPN service. The commands and checks work with any VPN or network.</p>
+<p id="measurement"><strong>Measurement:</strong> only if you accept, this site uses Google Analytics 4 to count visits. It then receives the page address with its campaign names, the site you came from, how far you scrolled, visitor and session identifiers, browser and device information and your IP address, and keeps cookies (<code>_ga</code>) here for up to 180 days. If you decline, or your browser sends Do Not Track or Global Privacy Control, nothing is loaded from Google. Advertising signals are always off. Your answer is kept in this browser.</p>
+<p>Corrections are welcome by email: official@tuktukvpn.com · Content © 2026 IDEACLE Co., Ltd.</p>
+</div>
+</div>
+</footer>
+</body>
+</html>
